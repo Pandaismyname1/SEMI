@@ -36,7 +36,8 @@ The `-api` jars of 26.3 and 26.4.1 were compared member by member on both loader
 
 - Both loaders build. The repository has no unit tests.
 - Dedicated server: NeoForge starts, runs commands and stops cleanly. Fabric starts and stops cleanly in GameTest mode; a normal start was only taken as far as the EULA prompt.
+- Joining a server, tested on both loaders with a small protocol client instead of the game: the number provider values arrive once, during configuration, equal the server's and cover all 347 fuels and 122 compostable items; the recipes are sent; the values are sent again after `/reload`; a client without SEMI joins and is sent no values.
 - Client, single player 26.4.1, same result on both loaders: item list, search (`@`, `#`, `|`, `-`), recipe key, category pages, filling a crafting table, stonecutter and furnace, recipe tree, config screen, favorites, recipe screenshots, `/reload`.
 - Client, NeoForge only: tooltip search (`$`), following a slot to another recipe and back, the uses key, clicking an item in the list, dragging the recipe tree, config search. This is shared code, but it was not exercised on Fabric.
-- Not tested: a client on a remote server, JEI or ModMenu installed, other mods' plugins.
+- Not tested: the game itself connected to a remote server, JEI or ModMenu installed, other mods' plugins.
 - NeoForge lists 182 fuel entries and Fabric 183: fuels are grouped by item tag, and the loaders ship different tags.

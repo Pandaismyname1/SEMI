@@ -8,5 +8,8 @@
 * Tooltip spacing, the recipe screenshot recorder and the config screens keep their 26.3 look on the changed vanilla methods.
 * Named the 5 item tags and the fluid tag vanilla 26.4 added, and the 2 fluid tags NeoForge added, so they do not show as untranslated.
 
+### Beta
+* This is a beta. The item list, recipes, recipe filling, recipe tree and config were checked in game on both loaders in singleplayer. What a server sends to a joining client was checked without the game, so please report anything missing from the recipe lists when playing on a remote server. Running together with JEI, ModMenu or other EMI plugins is not tested on 26.4.1 yet.
+
 ### Tweaks
 * JEMI (JEI compatibility) compiles against the JEI 32.5 API. The buttons that JEI 32 lets plugins add to a recipe are accepted but not drawn in EMI.

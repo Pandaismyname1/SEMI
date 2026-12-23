@@ -69,6 +69,8 @@ jobs:
         with:
           tag_name: ${{ steps.composite_version.outputs.composite_version }}
           name: SEMI ${{ steps.composite_version.outputs.composite_version }}
+          target_commitish: ${{ github.sha }}
+          prerelease: ${{ inputs.version_type != 'release' }}
           body_path: CHANGELOG.md
           files: |
             fabric/build/libs/semi-${{ steps.composite_version.outputs.composite_version }}+fabric.jar
