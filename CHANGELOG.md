@@ -6,7 +6,7 @@
 * Rendering: 26.4 passes only the graphics extractor to widgets and screens, and the mouse position and partial tick are read from it. EMI's screens, widgets and hooks were adapted. Plugin authors: `Widget` keeps its four argument `extractRenderState`, so existing widgets compile unchanged; the new one argument version calls it.
 * Container slots are widgets in 26.4, with their own hover and keyboard focus. The hovered slot lookup and the recipe book and status effect hooks follow that.
 * Tooltip spacing, the recipe screenshot recorder and the config screens keep their 26.3 look on the changed vanilla methods.
-* Named the 5 item tags and the fluid tag vanilla 26.4 added, so they do not show as untranslated.
+* Named the 5 item tags and the fluid tag vanilla 26.4 added, and the 2 fluid tags NeoForge added, so they do not show as untranslated.
 
 ### Tweaks
 * JEMI (JEI compatibility) compiles against the JEI 32.5 API. The buttons that JEI 32 lets plugins add to a recipe are accepted but not drawn in EMI.

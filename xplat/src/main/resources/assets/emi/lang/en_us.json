@@ -598,6 +598,8 @@
   "tag.minecraft.supports_lily_pad": "Supports Lily Pad",
   "tag.minecraft.supports_sugar_cane_adjacently": "Supports Sugar Cane Adjacently",
   "tag.minecraft.wolf_collar_dyes": "Wolf Collar Dyes",
+  "tag.neoforge.converts_zombies_to_drowned": "Converts Zombies to Drowned",
+  "tag.neoforge.dismounts_entities": "Dismounts Entities",
 
   "tag.fluid.minecraft.water": "Water",
   "tag.fluid.minecraft.lava": "Lava",

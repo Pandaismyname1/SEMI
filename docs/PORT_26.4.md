@@ -31,3 +31,12 @@ The `-api` jars of 26.3 and 26.4.1 were compared member by member on both loader
 
 - Hovering an item that is not in a slot (a stonecutter recipe, a villager trade) and pressing the recipe or uses key does nothing: `lastStackTooltipRendered` is cleared at the end of the frame that sets it, before any key press can read it. It has been so since the foreground pass was moved after the vanilla tooltip.
 - The item tags `cluster_max_harvestables`, `completes_find_tree_tutorial` and `dampens_vibrations` have no English name.
+
+## Testing
+
+- Both loaders build. The repository has no unit tests.
+- Dedicated server: NeoForge starts, runs commands and stops cleanly. Fabric starts and stops cleanly in GameTest mode; a normal start was only taken as far as the EULA prompt.
+- Client, single player 26.4.1, same result on both loaders: item list, search (`@`, `#`, `|`, `-`), recipe key, category pages, filling a crafting table, stonecutter and furnace, recipe tree, config screen, favorites, recipe screenshots, `/reload`.
+- Client, NeoForge only: tooltip search (`$`), following a slot to another recipe and back, the uses key, clicking an item in the list, dragging the recipe tree, config search. This is shared code, but it was not exercised on Fabric.
+- Not tested: a client on a remote server, JEI or ModMenu installed, other mods' plugins.
+- NeoForge lists 182 fuel entries and Fabric 183: fuels are grouped by item tag, and the loaders ship different tags.
