@@ -62,7 +62,9 @@ public class SizedButtonWidget extends Button {
 	}
 	
 	@Override
-	public void extractContents(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractContents(GuiGraphicsExtractor raw) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		context.enableDepthTest();
 		context.drawTexture(texture, this.x, this.y, getU(mouseX, mouseY), getV(mouseX, mouseY), this.width, this.height);

@@ -7,7 +7,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public class DisabledToast implements Toast {
@@ -18,7 +18,7 @@ public class DisabledToast implements Toast {
 	public void extractRenderState(GuiGraphicsExtractor raw, Font font, long time) {
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		context.resetColor();
-		raw.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, this.width(), this.height());
+		raw.blitSprite(GuiPipeline.TEXTURED, TEXTURE, 0, 0, this.width(), this.height());
 		context.drawCenteredText(EmiPort.translatable("emi.disabled"), width() / 2, 7);
 		context.drawCenteredText(EmiConfig.toggleVisibility.getBindText(), width() / 2, 18);
 	}

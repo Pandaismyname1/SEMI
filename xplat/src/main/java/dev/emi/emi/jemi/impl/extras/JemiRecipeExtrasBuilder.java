@@ -1,6 +1,7 @@
 package dev.emi.emi.jemi.impl.extras;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.google.common.collect.Lists;
 
@@ -11,6 +12,8 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotDrawablesView;
 import mezz.jei.api.gui.inputs.IJeiGuiEventListener;
 import mezz.jei.api.gui.inputs.IJeiInputHandler;
 import mezz.jei.api.gui.placement.IPlaceable;
+import mezz.jei.api.gui.widgets.IButtonWidget;
+import mezz.jei.api.gui.widgets.ICycleButtonWidget;
 import mezz.jei.api.gui.widgets.IDrawableWidget;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.gui.widgets.IRecipeWidget;
@@ -18,6 +21,7 @@ import mezz.jei.api.gui.widgets.IScrollBoxWidget;
 import mezz.jei.api.gui.widgets.IScrollGridWidget;
 import mezz.jei.api.gui.widgets.ISlottedRecipeWidget;
 import mezz.jei.api.gui.widgets.ITextWidget;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 
 @SuppressWarnings("removal")
@@ -148,6 +152,24 @@ public class JemiRecipeExtrasBuilder implements IRecipeExtrasBuilder {
 		JemiTextWidget widget = new JemiTextWidget(text, maxWidth, maxHeight);
 		textWidgets.add(widget);
 		return widget;
+	}
+
+	@Override
+	public IButtonWidget<?> addButton(int width, int height, Runnable onPress) {
+		// EMI does not render buttons in JEI recipe extras
+		return new JemiButtonWidget<>(width, height, List.of(), null);
+	}
+
+	@Override
+	public <T> ICycleButtonWidget<T> addCycleButton(List<T> values, T initialValue, int width, int height,
+			Consumer<T> onValueChanged) {
+		// EMI does not render buttons in JEI recipe extras
+		return new JemiButtonWidget<>(width, height, values, initialValue);
+	}
+
+	@Override
+	public ITextWidget addCookingExperienceText(float experience, int maxWidth, int maxHeight) {
+		return addText(List.of(Component.translatable("gui.jei.category.smelting.experience", experience)), maxWidth, maxHeight);
 	}
 
 	private IDrawableWidget addEmiTexture(EmiTexture texture) {

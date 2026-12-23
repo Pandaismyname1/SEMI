@@ -22,10 +22,13 @@ public abstract class HandledScreenMixin extends Screen {
 	private HandledScreenMixin() { super(null, null, null); }
 
 	@Inject(at = @At(value = "INVOKE",
-			target = "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V",
+			target = "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 			shift = Shift.AFTER),
-			method = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
-	private void renderForeground(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta, CallbackInfo info) {
+			method = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+	private void renderForeground(GuiGraphicsExtractor raw, CallbackInfo info) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		if (EmiAgnos.isForge()) {
 			return;
 		}
@@ -37,8 +40,11 @@ public abstract class HandledScreenMixin extends Screen {
 	}
 
 	@Inject(at = @At("TAIL"),
-			method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
-	private void renderTail(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta, CallbackInfo info) {
+			method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+	private void renderTail(GuiGraphicsExtractor raw, CallbackInfo info) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		if (EmiAgnos.isForge()) {
 			return;
 		}

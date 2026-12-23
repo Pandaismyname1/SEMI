@@ -2,6 +2,7 @@ package dev.emi.emi.registry;
 
 import static net.minecraft.commands.arguments.IdentifierArgument.id;
 import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.hasPermission;
 import static net.minecraft.commands.Commands.literal;
 
 import net.minecraft.resources.Identifier;
@@ -12,6 +13,7 @@ import com.mojang.brigadier.CommandDispatcher;
 
 import dev.emi.emi.network.CommandS2CPacket;
 import dev.emi.emi.network.EmiNetwork;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -23,7 +25,7 @@ public class EmiCommands {
 	
 	public static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(literal("emi")
-			.requires(source -> source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+			.requires(hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(
 				literal("view")
 				.then(

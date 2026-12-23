@@ -8,6 +8,7 @@ import mezz.jei.api.gui.inputs.RecipeSlotUnderMouse;
 import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.placement.VerticalAlignment;
 import mezz.jei.api.gui.widgets.IScrollGridWidget;
+import mezz.jei.api.gui.widgets.ScrollbarVisibility;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 
@@ -85,6 +86,18 @@ public class JemiScrollGridWidget implements IScrollGridWidget {
 		}
 		int index = slots.indexOf(slot);
 		return index >= 0 && index >= getVisibleSlotCount();
+	}
+
+	@Override
+	public IScrollGridWidget setSlots(List<IRecipeSlotDrawable> slots) {
+		this.slots = slots;
+		return this;
+	}
+
+	@Override
+	public IScrollGridWidget setScrollbarVisibility(ScrollbarVisibility visibility) {
+		// EMI always reserves space for the scroll bar
+		return this;
 	}
 
 	@Override

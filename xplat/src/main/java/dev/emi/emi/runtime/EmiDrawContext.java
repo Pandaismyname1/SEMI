@@ -3,7 +3,7 @@ package dev.emi.emi.runtime;
 import dev.emi.emi.api.stack.EmiIngredient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -83,19 +83,19 @@ public class EmiDrawContext {
 	}
 
 	public void drawTexture(Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
-		context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight, color);
+		context.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight, color);
 	}
 
 	public void drawTexture(Identifier texture, int x, int y, int width, int height, float u, float v, int regionWidth, int regionHeight, int textureWidth, int textureHeight) {
-		context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, regionWidth, regionHeight, textureWidth, textureHeight, color);
+		context.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, regionWidth, regionHeight, textureWidth, textureHeight, color);
 	}
 
 	public void fill(int x, int y, int width, int height, int color) {
-		context.fill(RenderPipelines.GUI, x, y, x + width, y + height, color);
+		context.fill(GuiPipeline.DEFAULT, x, y, x + width, y + height, color);
 	}
 
 	public void fill(int x, int y, int width, int height) {
-		context.fill(RenderPipelines.GUI, x, y, x + width, y + height, color);
+		context.fill(GuiPipeline.DEFAULT, x, y, x + width, y + height, color);
 	}
 
 	public void drawText(Component text, int x, int y) {

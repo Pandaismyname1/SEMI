@@ -8,7 +8,16 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 public abstract class Widget implements Renderable {
 
 	public abstract Bounds getBounds();
-	
+
+	/**
+	 * Minecraft's own entry point since 26.4, which reads the mouse and the partial tick from
+	 * the extractor. Widgets keep implementing the four argument version below.
+	 */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor draw) {
+		extractRenderState(draw, draw.mouseX(), draw.mouseY(), draw.partialTicks());
+	}
+
 	public abstract void extractRenderState(GuiGraphicsExtractor draw, int mouseX, int mouseY, float delta);
 
 	public List<ClientTooltipComponent> getTooltip(int mouseX, int mouseY) {

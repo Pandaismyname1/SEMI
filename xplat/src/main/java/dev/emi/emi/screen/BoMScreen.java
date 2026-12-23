@@ -1,5 +1,7 @@
 package dev.emi.emi.screen;
 
+import dev.emi.emi.EmiMath;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import java.util.Map;
@@ -186,7 +188,10 @@ public class BoMScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor raw) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		// The tint is global, so make sure nothing drawn earlier in the frame leaks into this screen
 		context.resetColor();
@@ -203,8 +208,8 @@ public class BoMScreen extends Screen {
 		int xBound = scaledWidth / 2 + contentWidth - 100;
 		int topBound = scaledHeight * 1 / -2 + 20;
 		int bottomBound = contentHeight + scaledHeight / 2 - 20;
-		offX = Mth.clamp(offX, -xBound, xBound);
-		offY = Mth.clamp(offY, -bottomBound, -topBound);
+		offX = EmiMath.clamp(offX, -xBound, xBound);
+		offY = EmiMath.clamp(offY, -bottomBound, -topBound);
 
 		int mx = (int) ((mouseX - width / 2) / scale - offX);
 		int my = (int) ((mouseY - height / 2) / scale - offY);
@@ -347,7 +352,7 @@ public class BoMScreen extends Screen {
 	}
 
 	public float getScale() {
-		zoom = Mth.clamp(zoom, -6, 4);
+		zoom = EmiMath.clamp(zoom, -6, 4);
 		int scale = (int) this.minecraft.getWindow().getGuiScale();
 		int desired = scale + zoom;
 		if (desired < 1) {

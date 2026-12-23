@@ -32,7 +32,10 @@ public class ResolutionButtonWidget extends Button {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractContents(GuiGraphicsExtractor raw) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		int u = 0;
 		if (this.isHovered()) {
@@ -54,7 +57,7 @@ public class ResolutionButtonWidget extends Button {
 				EmiPort.translatable("tooltip.emi.default_resolution"),
 				EmiPort.translatable("tooltip.emi.clear_resolution")
 			).stream().map(c -> ClientTooltipComponent.create(c.getVisualOrderText())).toList();
-			context.deferTooltip(() -> raw.tooltip(client.font, tooltipComponents, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, true));
+			context.deferTooltip(() -> raw.tooltip(client.font, tooltipComponents, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 1));
 		}
 		stack.render(raw, x + 1, y + 1, delta);
 	}

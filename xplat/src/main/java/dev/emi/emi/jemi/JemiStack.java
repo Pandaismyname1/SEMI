@@ -22,6 +22,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 
 public class JemiStack<T> extends EmiStack {
@@ -85,7 +86,8 @@ public class JemiStack<T> extends EmiStack {
 
 	@Override
 	public List<Component> getTooltipText() {
-		return renderer.getTooltip(ingredient, TooltipFlag.NORMAL);
+		Minecraft client = Minecraft.getInstance();
+		return renderer.getTooltip(ingredient, tooltipContext(client), client.player, TooltipFlag.NORMAL);
 	}
 
 	@Override
@@ -93,7 +95,8 @@ public class JemiStack<T> extends EmiStack {
 		List<ClientTooltipComponent> list = Lists.newArrayList();
 		Minecraft client = Minecraft.getInstance();
 		JemiTooltipBuilder builder = new JemiTooltipBuilder();
-		renderer.getTooltip(builder, ingredient, client.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+		renderer.getTooltip(builder, ingredient, tooltipContext(client), client.player,
+			client.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
 		list.addAll(builder.buildTooltip());
 
 		Identifier id = getId();
@@ -109,5 +112,12 @@ public class JemiStack<T> extends EmiStack {
 	@Override
 	public Component getName() {
 		return EmiPort.literal(helper.getDisplayName(ingredient));
+	}
+
+	private static Item.TooltipContext tooltipContext(Minecraft client) {
+		if (client.level != null) {
+			return Item.TooltipContext.of(client.level);
+		}
+		return Item.TooltipContext.EMPTY;
 	}
 }

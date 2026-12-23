@@ -6,6 +6,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultSlot;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -49,7 +50,8 @@ public class EmiStackProviders {
 			}
 		}
 		if (notClick && screen instanceof HandledScreenAccessor handled) {
-			Slot s = handled.getFocusedSlot();
+			SlotWidget widget = handled.invokeGetHoveredSlot();
+			Slot s = widget == null ? null : widget.slot();
 			if (s != null) {
 				ItemStack stack = s.getItem();
 				if (!stack.isEmpty()) {

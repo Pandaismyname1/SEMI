@@ -9,6 +9,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.jemi.JemiUtil;
 import dev.emi.emi.screen.RecipeScreen;
+import mezz.jei.api.gui.IRecipeLayoutDrawable;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.recipe.IFocus;
@@ -65,6 +66,52 @@ public class JemiRecipesGui implements IRecipesGui {
 			}
 		}
 		return Optional.empty();
+	}
+
+	@Override
+	public List<IFocus<?>> getFocuses() {
+		return List.of();
+	}
+
+	@Override
+	public List<IRecipeCategory<?>> getRecipeCategories() {
+		return List.of();
+	}
+
+	@Override
+	public Optional<IRecipeCategory<?>> getSelectedRecipeCategory() {
+		return Optional.empty();
+	}
+
+	@Override
+	public boolean setRecipeCategory(IRecipeType<?> recipeType) {
+		for (EmiRecipeCategory category : EmiApi.getRecipeManager().getCategories()) {
+			if (category.getId().equals(recipeType.getUid())) {
+				EmiApi.displayRecipeCategory(category);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	@Override
+	public int getPageIndex() {
+		return -1;
+	}
+
+	@Override
+	public int getPageCount() {
+		return 0;
+	}
+
+	@Override
+	public List<IRecipeLayoutDrawable<?>> getVisibleRecipeLayouts() {
+		return List.of();
+	}
+
+	@Override
+	public boolean isOpen() {
+		return Minecraft.getInstance().gui.screen() instanceof RecipeScreen;
 	}
 
 	@Override

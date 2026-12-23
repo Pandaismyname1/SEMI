@@ -1,5 +1,7 @@
 package dev.emi.emi.screen.widget.config;
 
+import dev.emi.emi.EmiMath;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Collection;
 import java.util.List;
@@ -12,13 +14,14 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -31,6 +34,8 @@ import dev.emi.emi.EmiPortClient;
 public class ListWidget extends AbstractContainerEventHandler implements Renderable, NarratableEntry {
 	private static final Identifier MENU_LIST_BACKGROUND_TEXTURE = EmiPort.id("minecraft", "textures/gui/menu_list_background.png");
 	private static final Identifier INWORLD_MENU_LIST_BACKGROUND_TEXTURE = EmiPort.id("minecraft", "textures/gui/inworld_menu_list_background.png");
+	private static final Identifier INWORLD_HEADER_SEPARATOR = EmiPort.id("minecraft", "textures/gui/inworld_header_separator.png");
+	private static final Identifier INWORLD_FOOTER_SEPARATOR = EmiPort.id("minecraft", "textures/gui/inworld_footer_separator.png");
 
 	protected final Minecraft client;
 	private final List<Entry> children = Lists.newArrayList();
@@ -148,6 +153,10 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 	}
 
 	@Override
+	public void extractRenderState(GuiGraphicsExtractor draw) {
+		extractRenderState(draw, draw.mouseX(), draw.mouseY(), draw.partialTicks());
+	}
+
 	public void extractRenderState(GuiGraphicsExtractor draw, int mouseX, int mouseY, float delta) {
 		int o;
 		int n;
@@ -158,7 +167,7 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 
 		{
 			Identifier identifier = this.client.level == null ? MENU_LIST_BACKGROUND_TEXTURE : INWORLD_MENU_LIST_BACKGROUND_TEXTURE;
-			draw.blit(RenderPipelines.GUI_TEXTURED, identifier, left, top, 0.0F, (float)scrollAmount, right - left, bottom - top, 32, 32);
+			draw.blit(GuiPipeline.TEXTURED, identifier, left, top, 0.0F, (float)scrollAmount, right - left, bottom - top, 32, 32);
 		}
 
 		draw.enableScissor(left, top, right, bottom);
@@ -169,22 +178,22 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 
 
 		{
-			Identifier identifier = this.client.level == null ? Screen.HEADER_SEPARATOR : Screen.INWORLD_HEADER_SEPARATOR;
-			Identifier identifier2 = this.client.level == null ? Screen.FOOTER_SEPARATOR : Screen.INWORLD_FOOTER_SEPARATOR;
-			draw.blit(RenderPipelines.GUI_TEXTURED, identifier, left, top - 2, 0.0F, 0.0F, width, 2, 32, 2);
-			draw.blit(RenderPipelines.GUI_TEXTURED, identifier2, left, bottom, 0.0F, 0.0F, width, 2, 32, 2);
+			Identifier identifier = this.client.level == null ? Screen.HEADER_SEPARATOR : INWORLD_HEADER_SEPARATOR;
+			Identifier identifier2 = this.client.level == null ? Screen.FOOTER_SEPARATOR : INWORLD_FOOTER_SEPARATOR;
+			draw.blit(GuiPipeline.TEXTURED, identifier, left, top - 2, 0.0F, 0.0F, width, 2, 32, 2);
+			draw.blit(GuiPipeline.TEXTURED, identifier2, left, bottom, 0.0F, 0.0F, width, 2, 32, 2);
 		}
 
 		if ((o = this.getMaxScroll()) > 0) {
 			m = (int)((float)((this.bottom - this.top) * (this.bottom - this.top)) / (float)this.getMaxPosition());
-			m = Mth.clamp(m, 32, this.bottom - this.top - 8);
+			m = EmiMath.clamp(m, 32, this.bottom - this.top - 8);
 			n = (int)this.getScrollAmount() * (this.bottom - this.top - m) / o + this.top;
 			if (n < this.top) {
 				n = this.top;
 			}
-			draw.fill(RenderPipelines.GUI, i, this.bottom, j, this.top, 0xFF000000);
-			draw.fill(RenderPipelines.GUI, i, n + m, j, n, 0xFF808080);
-			draw.fill(RenderPipelines.GUI, i, n + m - 1, j - 1, n, 0xFFC0C0C0);
+			draw.fill(GuiPipeline.DEFAULT, i, this.bottom, j, this.top, 0xFF000000);
+			draw.fill(GuiPipeline.DEFAULT, i, n + m, j, n, 0xFF808080);
+			draw.fill(GuiPipeline.DEFAULT, i, n + m - 1, j - 1, n, 0xFFC0C0C0);
 		}
 	}
 
@@ -220,7 +229,7 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 	}
 
 	public void setScrollAmount(double amount) {
-		this.scrollAmount = Mth.clamp(amount, 0.0, (double)this.getMaxScroll());
+		this.scrollAmount = EmiMath.clamp(amount, 0.0, (double)this.getMaxScroll());
 	}
 
 	public int getMaxScroll() {
@@ -299,7 +308,7 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 		} else {
 			double d = Math.max(1, this.getMaxScroll());
 			int i = this.bottom - this.top;
-			int j = Mth.clamp((int)((float)(i * i) / (float)this.getMaxPosition()), 32, i - 8);
+			int j = EmiMath.clamp((int)((float)(i * i) / (float)this.getMaxPosition()), 32, i - 8);
 			double e = Math.max(1.0, d / (double)(i - j));
 			this.setScrollAmount(this.getScrollAmount() + deltaY * e);
 		}
@@ -337,7 +346,7 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 		if (!this.children().isEmpty()) {
 			int k;
 			int j = this.children().indexOf(this.getSelectedOrNull());
-			while (j != (k = Mth.clamp(j + i, 0, this.getEntryCount() - 1))) {
+			while (j != (k = EmiMath.clamp(j + i, 0, this.getEntryCount() - 1))) {
 				Entry entry = (Entry)this.children().get(k);
 				if (predicate.test(entry)) {
 					this.setSelected(entry);
@@ -373,8 +382,8 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 				p = this.left + this.width / 2 - o / 2;
 				int q = this.left + this.width / 2 + o / 2;
 				float f = this.isFocused() ? 1.0f : 0.5f;
-				draw.fill(RenderPipelines.GUI, p, m + n + 2, q, m - 2, Mth.ceil(f * 255.0F) << 24);
-				draw.fill(RenderPipelines.GUI, p + 1, m + n + 1, q - 1, m - 1, 0xFF000000);
+				draw.fill(GuiPipeline.DEFAULT, p, m + n + 2, q, m - 2, Mth.ceil(f * 255.0F) << 24);
+				draw.fill(GuiPipeline.DEFAULT, p + 1, m + n + 1, q - 1, m - 1, 0xFF000000);
 			}
 			p = this.getRowLeft();
 			((Entry)entry).render(draw, j, k, p, o - 3, n, mouseX, mouseY, Objects.equals(this.hoveredEntry, entry), delta);
@@ -418,7 +427,7 @@ public class ListWidget extends AbstractContainerEventHandler implements Rendera
 	}
 
 	@Override
-	public NarratableEntry.NarrationPriority narrationPriority() {
+	public NarratableEntry.NarrationPriority narrationPriority(NarrationTrigger trigger) {
 		if (this.isFocused()) {
 			return NarratableEntry.NarrationPriority.FOCUSED;
 		}

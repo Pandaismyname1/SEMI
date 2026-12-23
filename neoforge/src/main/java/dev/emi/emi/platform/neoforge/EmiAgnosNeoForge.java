@@ -32,6 +32,7 @@ import dev.emi.emi.platform.EmiAgnos;
 import dev.emi.emi.registry.EmiPluginContainer;
 import dev.emi.emi.runtime.EmiLog;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -203,8 +204,8 @@ public class EmiAgnosNeoForge extends EmiAgnos {
 
 	@Override
 	protected boolean isFloatyFluidAgnos(FluidEmiStack stack) {
-		FluidStack fs = new FluidStack(stack.getKeyOfType(Fluid.class).builtInRegistryHolder(), 1000, stack.getComponentChanges());
-		return fs.getFluid().getFluidType().isLighterThanAir();
+		// NeoForge 26.4 replaced FluidType with the lighter than air fluid tag
+		return stack.getKeyOfType(Fluid.class).builtInRegistryHolder().is(Tags.Fluids.LIGHTER_THAN_AIR);
 	}
 
 	/**

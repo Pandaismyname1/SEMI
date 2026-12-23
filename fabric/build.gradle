@@ -49,7 +49,7 @@ dependencies {
 	compileOnly("mezz.jei:${rootProject.jei_version}") {
 		transitive = false
 	}
-	compileOnly "com.terraformersmc:modmenu:21.0.0-beta.1"
+	compileOnly "com.terraformersmc:modmenu:22.0.0-rc.3"
 }
 
 processResources {

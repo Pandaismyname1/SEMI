@@ -1,5 +1,7 @@
 package dev.emi.emi.screen;
 
+import dev.emi.emi.EmiMath;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import java.util.Set;
@@ -25,11 +27,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4fStack;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
-import com.mojang.blaze3d.systems.RenderSystem;
 
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.EmiPortClient;
@@ -338,14 +338,14 @@ public class EmiScreenManager {
 		int hr = xMax - tw * ENTRY_SIZE;
 		int tx = switch (align.horizontal) {
 			case LEFT -> hl;
-			case CENTER -> Mth.clamp(cx - (tw * ENTRY_SIZE) / 2, hl, hr);
+			case CENTER -> EmiMath.clamp(cx - (tw * ENTRY_SIZE) / 2, hl, hr);
 			case RIGHT -> hr;
 		};
 		int vt = yMin + headerOffset;
 		int vb = yMax - th * ENTRY_SIZE - subpanelHeight;
 		int ty = switch (align.vertical) {
 			case TOP -> vt;
-			case CENTER -> Mth.clamp(cy - (th * ENTRY_SIZE - headerOffset + subpanelHeight + theme.verticalPadding / 2) / 2, vt, vb);
+			case CENTER -> EmiMath.clamp(cy - (th * ENTRY_SIZE - headerOffset + subpanelHeight + theme.verticalPadding / 2) / 2, vt, vb);
 			case BOTTOM -> vb;
 		};
 		panel.header = header;
@@ -524,10 +524,10 @@ public class EmiScreenManager {
 
 	public static int getDebugTextX() {
 		int x = 4;
-		if (emi.visible) {
+		if (emi.isVisible()) {
 			x = Math.max(4, 4 + 22);
 		}
-		if (tree.visible) {
+		if (tree.isVisible()) {
 			x = Math.max(4, 4 + 22 + 22);
 		}
 		return x;
@@ -617,8 +617,8 @@ public class EmiScreenManager {
 			return;
 		}
 		boolean visible = !isDisabled();
-		emi.visible = EmiConfig.emiConfigButtonVisibility.resolve(visible);
-		tree.visible = EmiConfig.recipeTreeButtonVisibility.resolve(visible);
+		emi.setVisible(EmiConfig.emiConfigButtonVisibility.resolve(visible));
+		tree.setVisible(EmiConfig.recipeTreeButtonVisibility.resolve(visible));
 		for (SidebarPanel panel : panels) {
 			panel.updateWidgetVisibility();
 		}
@@ -677,9 +677,9 @@ public class EmiScreenManager {
 
 	private static void renderWidgets(EmiDrawContext context, int mouseX, int mouseY, float delta, EmiScreenBase base) {
 		context.push();
-		emi.extractRenderState(context.raw(), mouseX, mouseY, delta);
-		tree.extractRenderState(context.raw(), mouseX, mouseY, delta);
-		search.extractRenderState(context.raw(), mouseX, mouseY, delta);
+		emi.extractRenderState(context.raw());
+		tree.extractRenderState(context.raw());
+		search.extractRenderState(context.raw());
 		context.pop();
 	}
 
@@ -822,7 +822,7 @@ public class EmiScreenManager {
 							.map(Component::getVisualOrderText)
 							.map(ClientTooltipComponent::create)
 							.toList();
-					context.deferTooltip(() -> context.raw().tooltip(client.font, tooltipComponents, 0, 20, DefaultTooltipPositioner.INSTANCE, null, true));
+					context.deferTooltip(() -> context.raw().tooltip(client.font, tooltipComponents, 0, 20, DefaultTooltipPositioner.INSTANCE, null, 1));
 				}
 			}
 			context.drawTextWithShadow(title, devTextX, screen.height + off, color);
@@ -1152,7 +1152,7 @@ public class EmiScreenManager {
 			return false;
 		}
 		for (GuiEventListener e : parent.children()) {
-			if (e instanceof EditBox tfw && tfw.canConsumeInput() && tfw.visible) {
+			if (e instanceof EditBox tfw && tfw.canConsumeInput() && tfw.isVisible()) {
 				return true;
 			} else if (e instanceof ContainerEventHandler p) {
 				return hasFocusedTextField(p, depthBail - 1);
@@ -1497,9 +1497,9 @@ public class EmiScreenManager {
 				if (isVisible()) {
 					EmiProfiler.swap(side.getName());
 					context.push();
-					pageLeft.extractRenderState(context.raw(), mouseX, mouseY, delta);
-					cycle.extractRenderState(context.raw(), mouseX, mouseY, delta);
-					pageRight.extractRenderState(context.raw(), mouseX, mouseY, delta);
+					pageLeft.extractRenderState(context.raw());
+					cycle.extractRenderState(context.raw());
+					pageRight.extractRenderState(context.raw());
 					context.pop();
 					int totalPages = (space.getStacks().size() - 1) / space.pageSize + 1;
 					wrapPage();
@@ -1642,9 +1642,9 @@ public class EmiScreenManager {
 		public void updateWidgetVisibility() {
 			boolean visible = header && isVisible();
 
-			pageLeft.visible = visible;
-			cycle.visible = visible;
-			pageRight.visible = visible;
+			pageLeft.setVisible(visible);
+			cycle.setVisible(visible);
+			pageRight.setVisible(visible);
 		}
 
 		public boolean hasMultiplePages() {

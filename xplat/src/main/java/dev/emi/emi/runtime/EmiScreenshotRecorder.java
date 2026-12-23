@@ -2,7 +2,6 @@ package dev.emi.emi.runtime;
 
 import java.io.File;
 import java.util.function.Consumer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,6 +25,7 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.textures.GpuTexture;
+import dev.emi.emi.EmiMath;
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.EmiPortClient;
 import dev.emi.emi.config.EmiConfig;
@@ -69,7 +69,7 @@ public class EmiScreenshotRecorder {
 		} else {
 			scale = EmiConfig.recipeScreenshotScale;
 		}
-		scale = Mth.clamp(scale, MIN_SCALE, MAX_SCALE);
+		scale = EmiMath.clamp(scale, MIN_SCALE, MAX_SCALE);
 
 		GameRenderer gameRenderer = client.gameRenderer;
 		if (gameRenderer == null) {
@@ -209,7 +209,9 @@ public class EmiScreenshotRecorder {
 		GpuBuffer gpubuffer = RenderSystem.getDevice()
 			.createBuffer(() -> "EMI Screenshot buffer", usage, i * j * pixelSize);
 		CommandEncoder commandencoder = RenderSystem.getDevice().createCommandEncoder();
-		commandencoder.copyTextureToBuffer(gputexture, gpubuffer, 0, () -> {
+		commandencoder.copyTextureToBuffer(gputexture, gpubuffer, 0, 0);
+		// Same shape as vanilla's Screenshot: 26.4 no longer takes the callback with the copy
+		RenderSystem.queueFencedTask(() -> {
 			try (GpuBufferSlice.MappedView mappedview = gpubuffer.map(true, false)) {
 				NativeImage nativeimage = new NativeImage(i, j, false);
 
@@ -227,7 +229,7 @@ public class EmiScreenshotRecorder {
 			}
 
 			gpubuffer.close();
-		}, 0);
+		});
 	}
 
 	private static String getScreenshotFilename(File directory, String path) {

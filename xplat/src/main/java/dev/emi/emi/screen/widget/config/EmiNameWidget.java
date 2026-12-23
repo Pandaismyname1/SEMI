@@ -98,7 +98,8 @@ public class EmiNameWidget implements Renderable {
 		return ret;
 	}
 
-	public void extractRenderState(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor raw) {
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		long time = System.currentTimeMillis();
 		long progress = time % 5_000;

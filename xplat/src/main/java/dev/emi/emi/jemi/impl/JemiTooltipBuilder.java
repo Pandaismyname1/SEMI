@@ -42,7 +42,7 @@ public class JemiTooltipBuilder implements ITooltipBuilder {
 			return component;
 		}
 		MutableComponent ret = Component.empty();
-		text.visit((style, str) -> {
+		text.visitUnbounded((style, str) -> {
 			ret.append(Component.literal(str).setStyle(style));
 			return Optional.empty();
 		}, Style.EMPTY);

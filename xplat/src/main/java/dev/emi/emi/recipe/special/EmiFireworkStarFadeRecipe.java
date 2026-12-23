@@ -96,7 +96,7 @@ public class EmiFireworkStarFadeRecipe extends EmiPatternCraftingRecipe {
 		IntList colors = new IntArrayList();
 		for (DyeItem dyeItem : dyeItems) {
 			DyeColor color = dyeItem.components().get(DataComponents.DYE);
-		colors.add((color != null ? color : DyeColor.WHITE).getFireworkColor());
+		colors.add(FireworkExplosion.defaultFireworkTint(color != null ? color : DyeColor.WHITE));
 		}
 
 		IntList fadedColors;
@@ -106,7 +106,7 @@ public class EmiFireworkStarFadeRecipe extends EmiPatternCraftingRecipe {
 			fadedColors = new IntArrayList();
 			for (DyeItem dyeItem : dyeItemsFaded) {
 				DyeColor fadedColor = dyeItem.components().get(DataComponents.DYE);
-				fadedColors.add((fadedColor != null ? fadedColor : DyeColor.WHITE).getFireworkColor());
+				fadedColors.add(FireworkExplosion.defaultFireworkTint(fadedColor != null ? fadedColor : DyeColor.WHITE));
 			}
 		} else {
 			fadedColors = IntLists.emptyList();

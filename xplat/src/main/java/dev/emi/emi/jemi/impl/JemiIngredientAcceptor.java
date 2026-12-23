@@ -26,6 +26,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.context.ContextMap;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.TooltipFlag;
@@ -55,7 +56,9 @@ public class JemiIngredientAcceptor implements IIngredientAcceptor<JemiIngredien
 			if (typed != null && (stack instanceof JemiStack || stack.getKey() instanceof Fluid)) {
 				List<Component> base = Lists.newArrayList();
 				if (renderers != null && renderers.containsKey(typed.getType())) {
-					base.addAll(((IngredientRenderer) renderers.get(typed.getType())).renderer().getTooltip(typed.getIngredient(), TooltipFlag.NORMAL));
+					Minecraft mc = Minecraft.getInstance();
+					Item.TooltipContext context = mc.level != null ? Item.TooltipContext.of(mc.level) : Item.TooltipContext.EMPTY;
+					base.addAll(((IngredientRenderer) renderers.get(typed.getType())).renderer().getTooltip(typed.getIngredient(), context, mc.player, TooltipFlag.NORMAL));
 				}
 				if (base == null || base.isEmpty()) {
 					if (richTooltipCallback == null) {

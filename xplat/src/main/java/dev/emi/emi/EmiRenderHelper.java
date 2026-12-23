@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -20,7 +20,6 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.material.Fluid;
 import org.joml.Vector2i;
 import com.google.common.collect.Lists;
-import dev.emi.emi.mixin.accessor.GuiGraphicsAccessor;
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.handler.EmiCraftContext;
@@ -30,6 +29,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Widget;
 import dev.emi.emi.api.widget.WidgetHolder;
+import dev.emi.emi.mixin.accessor.GuiGraphicsAccessor;
 import dev.emi.emi.config.EmiConfig;
 import dev.emi.emi.mixin.accessor.OrderedTextTooltipComponentAccessor;
 import dev.emi.emi.registry.EmiRecipeFiller;
@@ -73,7 +73,7 @@ public class EmiRenderHelper {
 			return;
 		}
 		int tint = color == -1 ? -1 : (0xFF000000 | color);
-		((GuiGraphicsAccessor) draw).invokeBlitSprite(RenderPipelines.GUI_TEXTURED, sprite, 16, 16, xOff, yOff, x, y, width, height, tint);
+		((GuiGraphicsAccessor) draw).invokeBlitSprite(GuiPipeline.TEXTURED, sprite, 16, 16, xOff, yOff, x, y, width, height, tint);
 	}
 
 	public static void drawScroll(EmiDrawContext context, int x, int y, int width, int height, int progress, int total, int color) {
@@ -164,7 +164,7 @@ public class EmiRenderHelper {
 		context.enableDepthTest();
 		context.resetColor();
 		List<ClientTooltipComponent> finalMutable = mutable;
-		context.deferTooltip(() -> context.raw().tooltip(CLIENT.font, finalMutable, x, finalY, positioner, null, true));
+		context.deferTooltip(() -> context.raw().tooltip(CLIENT.font, finalMutable, x, finalY, positioner, null, 1));
 	}
 
 	public static void drawSlotHightlight(EmiDrawContext context, int x, int y, int w, int h, int z) {

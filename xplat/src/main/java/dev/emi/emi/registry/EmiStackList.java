@@ -135,7 +135,7 @@ public class EmiStackList {
 			String fluidName = null;
 			try {
 				fluidName = fluid.toString();
-				if (fluid.isSource(fluid.defaultFluidState()) || (fluid instanceof FlowingFluid ff && ff.getSource() == Fluids.EMPTY)) {
+				if (fluid.isSource(fluid.defaultFluidState()) || (fluid instanceof FlowingFluid ff && ff.getSource().getType() == Fluids.EMPTY)) {
 					EmiStack fs = EmiStack.of(fluid);
 					fluidGroup.stacks.add(fs);
 				}
@@ -169,7 +169,7 @@ public class EmiStackList {
 				return true;
 			}
 		} else if (key instanceof Fluid f) {
-			if (f.is(FLUID_HIDDEN)) {
+			if (f.builtInRegistryHolder().is(FLUID_HIDDEN)) {
 				return true;
 			}
 		} else {

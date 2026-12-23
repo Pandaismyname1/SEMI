@@ -17,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -339,7 +340,7 @@ public class StackBatcher {
 			}
 			MeshData buffer = builder.build();
 			if (buffer != null) {
-				buffer.sortQuads(bufferAllocator, VertexSorting.ORTHOGRAPHIC_Z);
+				buffer.sortQuads(bufferAllocator, VertexSorting.ORTHOGRAPHIC_Z, ChunkSectionLayer.TRANSLUCENT);
 				// See draw(): RenderType#draw(MeshData) is gone in 26.2 and this path is dead.
 				buffer.close();
 			}

@@ -206,8 +206,8 @@ public abstract class EmiStack implements EmiIngredient {
 	}
 
 	public static EmiStack of(Fluid fluid, DataComponentPatch componentChanges, long amount) {
-		if (fluid instanceof FlowingFluid ff && ff.getSource() != Fluids.EMPTY) {
-			fluid = ff.getSource();
+		if (fluid instanceof FlowingFluid ff && ff.getSource().getType() != Fluids.EMPTY) {
+			fluid = ff.getSource().getType();
 		}
 		if (fluid == Fluids.EMPTY) {
 			return EmiStack.EMPTY;

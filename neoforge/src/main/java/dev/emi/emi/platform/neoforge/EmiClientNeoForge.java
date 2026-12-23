@@ -11,6 +11,7 @@ import dev.emi.emi.runtime.EmiReloadManager;
 import dev.emi.emi.screen.ConfigScreen;
 import dev.emi.emi.screen.EmiScreenBase;
 import dev.emi.emi.screen.EmiScreenManager;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.neoforged.api.distmarker.Dist;
@@ -109,17 +110,19 @@ public class EmiClientNeoForge {
 		if (!(event.getScreen() instanceof AbstractContainerScreen<?>)) {
 			return;
 		}
-		EmiDrawContext context = EmiDrawContext.wrap(event.getGuiGraphics());
+		GuiGraphicsExtractor raw = event.getGuiGraphics();
+		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		EmiScreenBase base = EmiScreenBase.of(event.getScreen());
 		if (base != null) {
 			context.push();
-			EmiScreenManager.render(context, event.getMouseX(), event.getMouseY(), event.getPartialTick());
+			EmiScreenManager.render(context, raw.mouseX(), raw.mouseY(), raw.partialTicks());
 			context.pop();
 		}
 	}
 
 	public static void postRenderScreen(ScreenEvent.Render.Post event) {
-		EmiDrawContext context = EmiDrawContext.wrap(event.getGuiGraphics());
+		GuiGraphicsExtractor raw = event.getGuiGraphics();
+		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		Screen screen = event.getScreen();
 		if (!(screen instanceof AbstractContainerScreen<?>)) {
 			return;
@@ -127,7 +130,7 @@ public class EmiClientNeoForge {
 		EmiScreenBase base = EmiScreenBase.of(screen);
 		if (base != null) {
 			context.push();
-			EmiScreenManager.drawForeground(context, event.getMouseX(), event.getMouseY(), event.getPartialTick());
+			EmiScreenManager.drawForeground(context, raw.mouseX(), raw.mouseY(), raw.partialTicks());
 			context.pop();
 		}
 		context.flushDeferredTooltips();

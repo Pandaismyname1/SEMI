@@ -175,6 +175,12 @@ public class JemiRecipeSlotBuilder implements IRecipeSlotBuilder {
 	}
 
 	@Override
+	public IRecipeSlotBuilder setHoverPadding(int paddingTop, int paddingBottom, int paddingLeft, int paddingRight) {
+		// EMI uses its own hover bounds, padding is not configurable
+		return this;
+	}
+
+	@Override
 	public IRecipeSlotBuilder setFluidRenderer(long capacity, boolean showCapacity, int width, int height) {
 		this.tankInfo = new TankInfo(width, height, capacity, showCapacity);
 		return this;

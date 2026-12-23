@@ -22,8 +22,11 @@ import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 public class RecipeBookScreenMixin {
 
 	@Inject(at = @At("TAIL"),
-			method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
-	private void emi$renderTail(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta, CallbackInfo info) {
+			method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+	private void emi$renderTail(GuiGraphicsExtractor raw, CallbackInfo info) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		if (EmiAgnos.isForge()) {
 			return;
 		}

@@ -166,7 +166,10 @@ public class RecipeScreen extends Screen {
 
 	@SuppressWarnings({"rawtypes", "unchecked"})
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor raw) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		this.extractTransparentBackground(context.raw());
 		context.resetColor();
@@ -194,7 +197,7 @@ public class RecipeScreen extends Screen {
 		Component text = tab.category.getName();
 		if (minecraft.font.width(text) > minimumWidth - 40) {
 			int extraWidth = minecraft.font.width("...");
-			text = EmiPort.literal(minecraft.font.substrByWidth(text, (minimumWidth - 40) - extraWidth).getString() + "...");
+			text = EmiPort.literal(minecraft.font.substrByWidth(text, (minimumWidth - 40) - extraWidth).getString(Integer.MAX_VALUE) + "...");
 		}
 		context.drawCenteredTextWithShadow(text, x + backgroundWidth / 2, y + 7, categoryNameColor);
 		context.drawCenteredTextWithShadow(EmiRenderHelper.getPageText(this.page + 1, tab.getPageCount(), minimumWidth - 40),
@@ -248,13 +251,13 @@ public class RecipeScreen extends Screen {
 		EmiScreenManager.drawBackground(context, mouseX, mouseY, delta);
 		EmiScreenManager.render(context, mouseX, mouseY, delta);
 		EmiScreenManager.drawForeground(context, mouseX, mouseY, delta);
-		super.extractRenderState(context.raw(), mouseX, mouseY, delta);
+		super.extractRenderState(context.raw());
 		if (categoryHovered) {
 			List<ClientTooltipComponent> tooltipComponents = List.of(
 				tab.category.getName(),
 				EmiPort.translatable("emi.view_all_recipes")
 			).stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList();
-			context.deferTooltip(() -> context.raw().tooltip(minecraft.font, tooltipComponents, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, true));
+			context.deferTooltip(() -> context.raw().tooltip(minecraft.font, tooltipComponents, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 1));
 		}
 		hoveredWidget = null;
 		outer:
@@ -286,7 +289,7 @@ public class RecipeScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractBackground(GuiGraphicsExtractor context) {
 		// Prevent double background draw
 	}
 

@@ -226,7 +226,7 @@ public class EmiSearchWidget extends EditBox {
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor raw) {
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		this.setEditable(EmiConfig.enabled);
 		String lower = getValue().toLowerCase();
@@ -257,7 +257,7 @@ public class EmiSearchWidget extends EditBox {
 		}
 
 		if (EmiConfig.enabled) {
-			super.extractWidgetRenderState(context.raw(), mouseX, mouseY, delta);
+			super.extractWidgetRenderState(context.raw());
 			if (highlight) {
 				int border = 0xffeeee00;
 				context.fill(this.x - 1, this.y - 1, this.width + 2, 1, border);

@@ -4,6 +4,7 @@ import java.util.List;
 
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.widgets.IScrollBoxWidget;
+import mezz.jei.api.gui.widgets.ScrollbarVisibility;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.FormattedText;
@@ -56,6 +57,12 @@ public class JemiScrollBoxWidget implements IScrollBoxWidget {
 	@Override
 	public IScrollBoxWidget setContents(List<FormattedText> text) {
 		// Unimplemented
+		return this;
+	}
+
+	@Override
+	public IScrollBoxWidget setScrollbarVisibility(ScrollbarVisibility visibility) {
+		// EMI always reserves space for the scroll bar
 		return this;
 	}
 	

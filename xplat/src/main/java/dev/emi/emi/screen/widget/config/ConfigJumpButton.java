@@ -23,7 +23,9 @@ public class ConfigJumpButton extends SizedButtonWidget {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractContents(GuiGraphicsExtractor raw) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
 		boolean hovered = this.isMouseOver(mouseX, mouseY);
 		if (hovered) {

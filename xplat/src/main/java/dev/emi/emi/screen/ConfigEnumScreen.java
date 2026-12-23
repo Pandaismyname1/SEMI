@@ -24,6 +24,7 @@ public class ConfigEnumScreen<T> extends Screen {
 	private final List<Entry<T>> entries;
 	private final Consumer<T> selection;
 	private ListWidget list;
+	private EmiNameWidget nameWidget;
 
 	public ConfigEnumScreen(ConfigScreen last, List<Entry<T>> entries, Consumer<T> selection) {
 		super(EmiPort.translatable("screen.emi.config"));
@@ -35,7 +36,7 @@ public class ConfigEnumScreen<T> extends Screen {
 	@Override
 	public void init() {
 		super.init();
-		this.addRenderableOnly(new EmiNameWidget(width / 2, 16));
+		this.nameWidget = new EmiNameWidget(width / 2, 16);
 		int w = 200;
 		int x = (width - w) / 2;
 		this.addRenderableWidget(EmiPortClient.newButton(x, height - 30, w, 20, EmiPort.translatable("gui.done"), button -> {
@@ -49,10 +50,14 @@ public class ConfigEnumScreen<T> extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor raw, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor raw) {
+		int mouseX = raw.mouseX();
+		int mouseY = raw.mouseY();
+		float delta = raw.partialTicks();
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
+		nameWidget.extractRenderState(raw);
 		list.setScrollAmount(list.getScrollAmount());
-		super.extractRenderState(context.raw(), mouseX, mouseY, delta);
+		super.extractRenderState(context.raw());
 		list.extractRenderState(context.raw(), mouseX, mouseY, delta);
 		ListWidget.Entry entry = list.getHoveredEntry();
 		if (entry instanceof SelectionWidget<?> widget) {
@@ -107,7 +112,7 @@ public class ConfigEnumScreen<T> extends Screen {
 				boolean hovered, float delta) {
 			button.y = y;
 			button.x = x + width / 2 - button.getWidth() / 2;
-			button.extractRenderState(raw, mouseX, mouseY, delta);
+			button.extractRenderState(raw);
 		}
 
 		@Override

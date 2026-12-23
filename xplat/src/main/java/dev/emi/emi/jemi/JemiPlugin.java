@@ -282,7 +282,7 @@ public class JemiPlugin implements IModPlugin, EmiPlugin {
 			for (IJeiIngredientInfoRecipe recipe : group.getValue()) {
 				for (FormattedText sv : recipe.getDescription()) {
 					MutableComponent current = EmiPort.literal("");
-					sv.visit((style, string) -> {
+					sv.visitUnbounded((style, string) -> {
 						current.append(EmiPort.literal(string, style));
 						return Optional.empty();
 					}, Style.EMPTY);

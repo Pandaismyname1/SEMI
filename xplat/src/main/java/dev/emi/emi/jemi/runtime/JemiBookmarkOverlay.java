@@ -8,9 +8,12 @@ import dev.emi.emi.api.stack.EmiStackInteraction;
 import dev.emi.emi.config.SidebarType;
 import dev.emi.emi.jemi.JemiUtil;
 import dev.emi.emi.screen.EmiScreenManager;
+import dev.emi.emi.screen.EmiScreenManager.SidebarPanel;
+import mezz.jei.api.gui.buttons.ButtonSnapshot;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.runtime.IBookmarkOverlay;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 
 public class JemiBookmarkOverlay implements IBookmarkOverlay {
 
@@ -30,5 +33,52 @@ public class JemiBookmarkOverlay implements IBookmarkOverlay {
 			return opt.get().getIngredient(ingredientType).orElseGet(() -> null);
 		}
 		return null;
+	}
+
+	@Override
+	public boolean isListDisplayed() {
+		return !EmiScreenManager.isDisabled() && EmiScreenManager.hasSidebarAvailable(SidebarType.FAVORITES);
+	}
+
+	@Override
+	public boolean hasRoom() {
+		SidebarPanel panel = EmiScreenManager.getPanelFor(SidebarType.FAVORITES);
+		return panel != null && panel.space != null && panel.space.pageSize > 0;
+	}
+
+	@Override
+	public ScreenRectangle getBounds() {
+		// EMI does not expose its sidebar bounds in screen coordinates
+		return ScreenRectangle.empty();
+	}
+
+	@Override
+	public ScreenRectangle getGridBounds() {
+		return ScreenRectangle.empty();
+	}
+
+	@Override
+	public int getPageIndex() {
+		SidebarPanel panel = EmiScreenManager.getPanelFor(SidebarType.FAVORITES);
+		return panel != null ? panel.page : 0;
+	}
+
+	@Override
+	public int getPageCount() {
+		SidebarPanel panel = EmiScreenManager.getPanelFor(SidebarType.FAVORITES);
+		if (panel != null && panel.space != null && panel.space.pageSize > 0) {
+			return (panel.space.getStacks().size() - 1) / panel.space.pageSize + 1;
+		}
+		return 0;
+	}
+
+	@Override
+	public ButtonSnapshot getNextButton() {
+		return new ButtonSnapshot(ScreenRectangle.empty(), false, false);
+	}
+
+	@Override
+	public ButtonSnapshot getBackButton() {
+		return new ButtonSnapshot(ScreenRectangle.empty(), false, false);
 	}
 }

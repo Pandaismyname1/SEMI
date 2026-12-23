@@ -114,7 +114,7 @@ public class EmiFireworkStarRecipe extends EmiPatternCraftingRecipe {
 			} else {
 				DyeItem dyeItem = (DyeItem) item;
 				DyeColor color = dyeItem.components().get(DataComponents.DYE);
-			colors.add((color != null ? color : DyeColor.WHITE).getFireworkColor());
+			colors.add(FireworkExplosion.defaultFireworkTint(color != null ? color : DyeColor.WHITE));
 			}
 		}
 

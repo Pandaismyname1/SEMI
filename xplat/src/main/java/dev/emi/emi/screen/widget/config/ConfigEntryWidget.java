@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.network.chat.Component;
 import com.google.common.collect.Lists;
 
+import dev.emi.emi.api.widget.Widget;
 import dev.emi.emi.config.EmiConfig.ConfigGroup;
 import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.screen.widget.config.ListWidget.Entry;
@@ -55,8 +56,10 @@ public abstract class ConfigEntryWidget extends Entry {
 		context.fill(x, y, width, height, 0x66000000);
 		context.drawTextWithShadow(this.name, x + 6, y + 10 - parentList.client.font.lineHeight / 2, 0xFFFFFF);
 		for (GuiEventListener element : children()) {
-			if (element instanceof Renderable drawable) {
-				drawable.extractRenderState(context.raw(), mouseX, mouseY, delta);
+			if (element instanceof Widget widget) {
+				widget.extractRenderState(context.raw(), mouseX, mouseY, delta);
+			} else if (element instanceof Renderable drawable) {
+				drawable.extractRenderState(context.raw());
 			}
 		}
 	}
